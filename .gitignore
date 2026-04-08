@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+.venv/
+venv/
+ENV/
+env/
+.env
+
+# Logs
+logs/
+*.log
+
+# Sensitive Data
+config/users.json
+
+# OS files
+.DS_Store
+Thumbs.db

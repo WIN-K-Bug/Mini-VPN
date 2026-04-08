@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mini VPN Security Dashboard — Real-time visualization of encrypted tunnel operations, handshake protocol, and packet analysis.">
+    <title>Mini VPN — Security Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+</head>
+<body>
+    <!-- Scan Line Effect -->
+    <div class="scan-line"></div>
+
+    <!-- ─── Header ──────────────────────────────────────── -->
+    <header class="header">
+        <div class="header-logo">
+            <div class="shield-icon">🛡️</div>
+            <div>
+                <h1>Mini VPN</h1>
+                <span class="subtitle">Security Operations Dashboard</span>
+            </div>
+        </div>
+        <div class="header-status">
+            <div class="status-indicator">
+                <span class="status-dot" id="status-dot"></span>
+                <span id="status-text">Initializing...</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ─── Dashboard Grid ──────────────────────────────── -->
+    <main class="dashboard">
+
+        <!-- ─── Metrics Strip ───────────────────────────── -->
+        <div class="metrics-strip">
+            <div class="metric-card cyan">
+                <div class="metric-icon">📦</div>
+                <div class="metric-value" id="metric-packets">0</div>
+                <div class="metric-label">Packets Encrypted</div>
+            </div>
+            <div class="metric-card green">
+                <div class="metric-icon">🔐</div>
+                <div class="metric-value" id="metric-bytes">0 B</div>
+                <div class="metric-label">Bytes Encrypted</div>
+            </div>
+            <div class="metric-card magenta">
+                <div class="metric-icon">✅</div>
+                <div class="metric-value" id="metric-integrity">0/0</div>
+                <div class="metric-label">Integrity Checks</div>
+            </div>
+            <div class="metric-card amber">
+                <div class="metric-icon">🔑</div>
+                <div class="metric-value" id="metric-auth">0/0</div>
+                <div class="metric-label">Auth Success</div>
+            </div>
+            <div class="metric-card blue">
+                <div class="metric-icon">🌐</div>
+                <div class="metric-value" id="metric-sessions">0</div>
+                <div class="metric-label">Active Sessions</div>
+            </div>
+            <div class="metric-card red">
+                <div class="metric-icon">⏱️</div>
+                <div class="metric-value" id="metric-uptime">0m 0s</div>
+                <div class="metric-label">Session Uptime</div>
+            </div>
+        </div>
+
+        <!-- ─── Handshake Timeline ──────────────────────── -->
+        <div class="card handshake-timeline" style="grid-column: 1 / -1;">
+            <div class="card-header">
+                <h2><span class="icon">🤝</span> Handshake Protocol</h2>
+                <span class="badge badge-cyan">RSA + AES</span>
+            </div>
+            <div class="timeline-steps">
+                <div class="timeline-step">
+                    <div class="step-circle pending" data-step="0">🌐</div>
+                    <span class="step-label">TCP Connect</span>
+                    <span class="step-detail">Socket handshake</span>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-circle pending" data-step="1">🔑</div>
+                    <span class="step-label">Authentication</span>
+                    <span class="step-detail">User + Password</span>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-circle pending" data-step="2">📤</div>
+                    <span class="step-label">RSA Key Exchange</span>
+                    <span class="step-detail">2048-bit RSA</span>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-circle pending" data-step="3">🔐</div>
+                    <span class="step-label">AES Key Transfer</span>
+                    <span class="step-detail">256-bit AES-GCM</span>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-circle pending" data-step="4">✅</div>
+                    <span class="step-label">Tunnel Verify</span>
+                    <span class="step-detail">Confirmation</span>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-circle pending" data-step="5">🛡️</div>
+                    <span class="step-label">Tunnel Active</span>
+                    <span class="step-detail">Encrypted channel</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── Live Packet Feed ────────────────────────── -->
+        <div class="card packet-feed">
+            <div class="card-header">
+                <h2><span class="icon">📡</span> Live Event Feed</h2>
+                <span class="badge badge-green">LIVE</span>
+            </div>
+            <div class="card-body" id="packet-feed-body">
+                <div class="empty-state">
+                    <span class="icon">📡</span>
+                    <p>Waiting for VPN events... Start the server and connect a client.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── Encryption Visualizer ───────────────────── -->
+        <div class="card encryption-viz">
+            <div class="card-header">
+                <h2><span class="icon">🔒</span> Encryption Visualizer</h2>
+                <span class="badge badge-magenta">AES-256-GCM</span>
+            </div>
+            <div class="card-body">
+                <div class="viz-section">
+                    <div class="viz-label">📝 Plaintext (Original Data)</div>
+                    <div class="viz-box plaintext" id="viz-plaintext">Waiting for data...</div>
+                </div>
+                
+                <div style="display: flex; justify-content: center; padding: 0.25rem 0;">
+                    <span class="viz-arrow">⬇️ AES-256-GCM Encryption ⬇️</span>
+                </div>
+                
+                <div class="viz-section">
+                    <div class="viz-label">🔒 Ciphertext (Encrypted)</div>
+                    <div class="viz-box ciphertext" id="viz-ciphertext">Waiting for data...</div>
+                </div>
+                
+                <div style="display: flex; justify-content: center; padding: 0.25rem 0;">
+                    <span class="viz-arrow">⬇️ SHA-256 Hash ⬇️</span>
+                </div>
+                
+                <div class="viz-section">
+                    <div class="viz-label">🔍 Integrity Hash (SHA-256)</div>
+                    <div class="viz-box hash" id="viz-hash">Waiting for data...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── Session Info ────────────────────────────── -->
+        <div class="card session-info" style="grid-column: 1 / -1;">
+            <div class="card-header">
+                <h2><span class="icon">📋</span> Session Details</h2>
+                <span class="badge badge-cyan">ACTIVE</span>
+            </div>
+            <div class="card-body" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+                <div>
+                    <div class="info-row">
+                        <span class="info-label">Session ID</span>
+                        <span class="info-value highlight-cyan" id="session-id">—</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Username</span>
+                        <span class="info-value" id="session-user">—</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="info-row">
+                        <span class="info-label">Encryption</span>
+                        <span class="info-value highlight-green" id="session-encrypt">AES-256-GCM</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Key Exchange</span>
+                        <span class="info-value highlight-magenta" id="session-key">RSA-2048</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="info-row">
+                        <span class="info-label">Integrity</span>
+                        <span class="info-value" id="session-integrity">SHA-256 + GCM Tag</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Duration</span>
+                        <span class="info-value highlight-cyan" id="session-duration">0m 0s</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>
